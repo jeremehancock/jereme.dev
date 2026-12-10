@@ -14,7 +14,7 @@ You don't want to hand out Plex accounts to everyone who's curious about your li
 
 That restraint buys you something bigger than it looks. Because visitors are looking at Glimpse's own copy of your library — not reaching through to your server — you can put it on your network, share it with family, or expose it through a reverse proxy without a second thought about playback access or auth headaches. Ten people scrolling your library is ten people scrolling Glimpse; your media server never hears from any of them. The link even keeps working when your server is asleep, busy, or offline, because Glimpse isn't asking it anything.
 
-![Image description](http://localhost:9090/bl-content/uploads/pages/bf80f0dc0ece8e8f9942030b4b205e06/library-png.png)
+![Image description](/bl-content/uploads/pages/bf80f0dc0ece8e8f9942030b4b205e06/library-png.png)
 
 ## Features That Make a Difference
 
