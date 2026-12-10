@@ -77,7 +77,7 @@ The full setup — the Compose file, every configuration option, and how to find
 
 - **Project site:** [getglimpse.now](https://getglimpse.now)
 - **Live demo:** [glimpse.vitaminsocks.com](https://glimpse.vitaminsocks.com/)
-- **Source & install guide:** [jeremehancock/Glimpse](https://github.com/jeremehancock/Glimpse)
+- **Source & install guide:** [github repo="jeremehancock/Glimpse"]
 
 ## Technical Highlights
 
