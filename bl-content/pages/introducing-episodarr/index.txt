@@ -1,0 +1,103 @@
+I like my media library to be right. Not "close enough" right. If a file is named S10E11, I want Plex to show me S10E11, with the correct title and the correct summary. For years that mostly just worked, because Sonarr and Plex could both get their episode lists from the same place: TheTVDB.
+
+Then on December 3, 2026, Plex stopped using TheTVDB. Its own TV agent follows TMDB's episode order, and the two don't always count episodes the same way. So I built **Episodarr**, a small service that makes Plex number your TV episodes exactly the way Sonarr names your files.
+
+## Why I Built Episodarr
+
+For most shows, TheTVDB and TMDB agree and you'd never notice a thing. For some, they don't. One counts a two-part episode as two, the other counts it as one. Or an episode is missing from TMDB entirely.
+
+It only takes one of those to make a mess. Every episode after it slides over by one, and now Plex is confidently showing you the wrong title and the wrong summary for a file that was named perfectly.
+
+[image src="/bl-content/uploads/pages/e4750bac89e988c1939eb3117940262d/season-without-episodarr-png.png"]
+
+The annoying part is that the right answer was already sitting on my server. Sonarr knows exactly which episode every file is, because it named them. Plex just wasn't asking Sonarr. Episodarr fixes that.
+
+[image src="/bl-content/uploads/pages/e4750bac89e988c1939eb3117940262d/season-with-episodarr-png.png"]
+
+Same files, same names. The only thing that changed is where Plex gets its answers. (The show is made up, by the way. I'd watch it, though.)
+
+## What Episodarr Does
+
+**Sonarr's Numbering**  
+Episode numbers, titles, summaries and air dates come straight from Sonarr, including specials TMDB has never heard of. You don't need a TheTVDB account or key, because Sonarr already has the list.
+
+**Careful Gap Filling**  
+Sometimes TheTVDB only has "Episode 7" for a title, or no summary or picture. Episodarr can fill those gaps from TMDB with a free key, and then from TVmaze, which doesn't need a key at all. It only does it when the air date matches and the episodes around it agree. If anything looks off, it leaves the gap alone, because a wrong title is worse than "Episode 7".
+
+**Absolute Order**  
+Some shows, especially anime, are better numbered straight through from 1. If a show's absolute numbers in Sonarr are complete, Episodarr offers that order too, and you pick it per show in Plex. Nothing changes unless you choose it.
+
+[image src="/bl-content/uploads/pages/e4750bac89e988c1939eb3117940262d/absolute-order-png.png"]
+
+One warning on that one: Plex places files by their names, so you'll need to rename that show's files to match first. It's also best to pick the order before anyone starts watching, because switching can put watched marks on the wrong episodes. The guide on GitHub shows exactly which names work.
+
+**Health Page**  
+One page with a green box or a red box. Green means everything is working. Red tells you what to check.
+
+[image src="/bl-content/uploads/pages/e4750bac89e988c1939eb3117940262d/health-page-png.png"]
+
+## The Episode Data Report
+
+I didn't want Episodarr quietly making decisions about my library without telling me. So it keeps a report, in plain English, of what it did for every show Plex has refreshed.
+
+It says how many episodes came complete from TheTVDB, which ones were filled in and from where, and why any gap was left alone. If something is worth a look, it's listed right at the top. If not, it says "Nothing needs your attention", which is my favorite thing for software to say to me.
+
+[image src="/bl-content/uploads/pages/e4750bac89e988c1939eb3117940262d/episode-report-png.png"]
+
+## The Poster Keeper
+
+Switching an existing Plex library to a new agent has a nasty side effect: posters you picked by hand can disappear. If you've ever spent an evening choosing the perfect season posters (no judgment, I built [Marquee](https://getmarquee.now) for a reason), that hurts.
+
+So Episodarr comes with a poster keeper. Run it before you switch and it saves every poster, background and episode thumbnail in the library. Run it again after and it puts them back. There's a dry run that shows what it would do before it touches anything.
+
+## How It Works
+
+Plex can now ask an outside service for show and episode details. It calls this a custom metadata provider, and that's what Episodarr is.
+
+1. **Run it.** Episodarr is one small Docker container. Give it your Sonarr address and API key.
+2. **Add it to Plex.** Add Episodarr as a metadata provider, then create a TV agent with Episodarr first and Plex Series second. Plex Series still handles the cast, genres and theme music.
+3. **Use the agent.** Pick it for a new TV library and you're done. For a library that already has shows in it, follow the switching guide on GitHub so you keep your posters.
+
+After that, whenever Plex refreshes a show, it asks Episodarr, and Episodarr answers with what Sonarr knows.
+
+## Who Is Episodarr For?
+
+- Anyone who runs Plex and Sonarr together and wants them to agree with each other
+- People who noticed wrong episode titles after Plex moved away from TheTVDB
+- Anime fans who want their shows numbered straight through
+- Anyone who gets a little twitchy when a season is off by one (hello, friends)
+
+## A Few Honest Notes
+
+**It's young.** I built Episodarr for my own server, and it works well there. It hasn't been tried on many other libraries yet, so you may find an edge case I haven't. If something looks wrong, please open an issue on GitHub.
+
+**It only knows what Sonarr knows.** Shows that aren't in Sonarr keep the details they already have in Plex, but they won't get updates. It also works with one Sonarr at a time, and in English only.
+
+**Read the switching guide before changing an existing library.** Switching gives every episode a new ID in Plex. Your watch history moves along with the library, but if a second library holds the same shows, that one loses its history for them. Back up Plex first.
+
+**Keep it at home.** Plex has no way to send a login to a provider, so Episodarr doesn't have one. Keep it on your home network and don't open it to the internet.
+
+## Get Started
+
+You'll need Plex Media Server 1.43 or newer, Sonarr v4, and Docker with Docker Compose. A free TMDB key is optional.
+
+- **Project site:** [episodarr.tvtime.dev](https://episodarr.tvtime.dev/)
+- **Source & install guide:** [github repo="jeremehancock/Episodarr"]
+
+## Technical Highlights
+
+- **Language:** Python, with Flask, running on Gunicorn
+- **Runs in:** a single Docker container that never runs as root
+- **Hands off your files:** it only reads from Sonarr, and never touches your media files or Sonarr settings
+- **Private keys stay private:** they never show up in the log, the health page or the report
+- **Fails politely:** if Sonarr or Episodarr is down, Plex keeps the details it already has
+- **TV only:** it turns away requests from movie and music libraries
+- **License:** GPL-3.0
+
+## Support the Project
+
+Episodarr is free and open source, and it always will be. If it saved you from a season of mislabeled episodes, you can throw a few dollars at ongoing development. Or at another hard drive, for the server that is definitely not running out of room.
+
+### [Buy me a coffee →](https://www.buymeacoffee.com/jeremehancock)
+
+[ai-disclosure]

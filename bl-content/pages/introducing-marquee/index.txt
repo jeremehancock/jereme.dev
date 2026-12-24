@@ -95,8 +95,3 @@ Marquee is free, and it's staying that way. If it earns a spot in your setup and
 ### [Buy me a coffee →](https://www.buymeacoffee.com/jeremehancock)
 
 [ai-disclosure]
-
-## Links
-
-- GitHub: [github repo="jeremehancock/Marquee"]
-- Marquee Website: [getmarquee.now](https://getmarquee.now)

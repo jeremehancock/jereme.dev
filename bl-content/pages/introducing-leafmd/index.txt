@@ -124,8 +124,3 @@ LeafMD is free and open source, and it always will be. If it saves you from anot
 ### [Buy me a coffee →](https://www.buymeacoffee.com/jeremehancock)
 
 [ai-disclosure]
-
-## Links
-
-- GitHub: [github repo="jeremehancock/LeafMD"]
-- Website: [leafmd.app](https://leafmd.app/)

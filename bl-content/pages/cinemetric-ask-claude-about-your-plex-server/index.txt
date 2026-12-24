@@ -113,8 +113,3 @@ Cinemetric is free, and it's staying that way. If it earns a spot in your setup 
 ### [Buy me a coffee →](https://www.buymeacoffee.com/jeremehancock)
 
 [ai-disclosure]
-
-## Links
-
-- GitHub: [github repo="jeremehancock/cinemetric"]
-- Cinemetric Website: [cinemetric.dev](https://cinemetric.dev)

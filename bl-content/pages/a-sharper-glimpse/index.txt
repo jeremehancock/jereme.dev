@@ -97,9 +97,3 @@ Glimpse is free, and it's staying that way. If it earns a spot on your home scre
 ### [Buy me a coffee →](https://www.buymeacoffee.com/jeremehancock)
 
 [ai-disclosure]
-
-## Links
-
-- GitHub: [github repo="jeremehancock/Glimpse"]
-- Glimpse Website: [getglimpse.now](https://getglimpse.now)
-- Live Demo: [glimpse.vitaminsocks.com](https://glimpse.vitaminsocks.com/)
