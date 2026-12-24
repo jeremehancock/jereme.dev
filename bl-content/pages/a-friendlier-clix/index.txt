@@ -1,0 +1,105 @@
+I spend a lot of time in a terminal. I also spend a lot of time in Plex. The trip between the two is short, but it still means stopping what I'm doing, opening a browser tab, waiting for it to load, and reaching for the mouse like some kind of tourist.
+
+If you've been here before, you've met [CLIX](/checkout-clix), the Plex player that skips all of that. You browse your library in the terminal, press Enter, and it plays. This is that same tool, friendlier: **CLIX** now signs in with your Plex account, finds your servers on its own, and shows up in Plex like a real player.
+
+[image src="/bl-content/uploads/pages/8bd84bfdd487ddc0ff9f64fe2f415ceb/clix-main-menu-png.png"]
+
+## Why I Updated It
+
+The old CLIX had a rough first five minutes. Before you could play anything, you had to track down your Plex token (a long password-like code that Plex doesn't exactly put on the front page), open the script in a text editor, and paste it in next to your server's address. If that address ever changed, you got to do part of it again.
+
+The other problem was quieter. Plex had no idea CLIX was playing anything. You could watch half a movie and your server would swear nothing happened.
+
+Both of those are fixed.
+
+## What's New
+
+**Sign in with Plex**  
+Run CLIX and it opens Plex's own sign-in page in your browser. Approve it once and CLIX remembers you. No token, no editing the script.
+
+**Works Over SSH Too**  
+No desktop on the machine you're using? CLIX shows a short code instead. Go to plex.tv/link on your phone or any computer, type it in, and you're signed in.
+
+[image src="/bl-content/uploads/pages/8bd84bfdd487ddc0ff9f64fe2f415ceb/clix-sign-in-png.png"]
+
+**Pick a Server, Any Server**  
+CLIX lists the servers on your account, including ones friends have shared with you. If there's only one, it picks it for you. You can switch from the main menu whenever you like, and if your server's address changes, CLIX finds the new one by itself.
+
+**Counts as a Real Plex Play**  
+What you play now appears in Plex's Now Playing and in Tautulli, if you run it. CLIX also saves your place and your watched status, so you can start a movie in the terminal and finish it on the couch in any Plex app.
+
+**Safer With Your Sign-In**  
+Your sign-in is saved in a file only your user account can read, and it no longer shows up in the list of running programs, where other people on the same machine could have spotted it. Updates are also checked before they replace the old version.
+
+## What Hasn't Changed
+
+**Movies, TV and Music**  
+Pick a movie, go from show to season to episode, or from artist to album to track.
+
+**Search as You Type**  
+Every list narrows as you type, even if you skip letters. In a big library this is the whole point. Nobody wants to hold the down arrow until they reach the letter W.
+
+[image src="/bl-content/uploads/pages/8bd84bfdd487ddc0ff9f64fe2f415ceb/clix-movies-png.png"]
+
+**Download for Later**  
+Save a movie, episode or track to your computer and play it from the Downloads menu with no network at all. Handy before a trip.
+
+**Still One Script**  
+No Docker container, no database, nothing running in the background. The last post bragged that CLIX was "a couple hundred lines of shell". That was generous then and it's a couple thousand now, but it's still one file.
+
+## How It Works
+
+Three steps, none of them complicated.
+
+1. **Run the script.** One command downloads CLIX and starts it. It checks for the few tools it needs and tells you if any are missing.
+2. **Sign in with Plex.** Approve it in your browser, or enter the short code from another device.
+3. **Pick something.** Choose your server, find what you want, and press Enter. CLIX hands it to mpv, a free media player that opens in its own window.
+
+## Who Is CLIX For?
+
+- Anyone who already lives in a terminal and would rather not leave
+- People who know what they want to watch and just want to type it
+- Keyboard fans who consider the mouse a last resort
+- Anyone who tried CLIX before and gave up at the token step (I understand completely)
+
+## Coming From an Older CLIX?
+
+Update from the menu, or run `./clix.sh -u`. Your token is kept, so everything works like it did before.
+
+The first time the new version starts, it offers once to switch you to Sign in with Plex. Say yes and it removes the old token from the script once you're signed in. Say no and it won't ask again. You can switch later with `./clix.sh -l`.
+
+One more thing: older versions saved a copy of the script every time they updated, and those copies could have your token in them. The new version deletes them for you.
+
+## A Few Honest Notes
+
+**It's Linux only.** No Mac or Windows version.
+
+**It's built for home.** Away from home, a VPN such as [Tailscale](https://tailscale.com) is the dependable way to use it. If your server has remote access turned on, CLIX will try that too, but it plays the original file without shrinking it, so you need a fast upload speed at home.
+
+**It saves your place, but it doesn't jump to it.** Other Plex apps will offer to resume where you stopped in CLIX. CLIX itself always starts from the beginning, so you'll need to skip ahead.
+
+**Signing in needs the internet.** If your server is kept offline, you can still type in a token and address the old way.
+
+## Get Started
+
+You'll need Linux, a Plex Media Server you can sign in to, and a few common tools: curl, xmlstarlet, fzf, mpv and md5sum. Most distros have all of them in their package manager. The project site has the install command, plus a pretend terminal you can play with first.
+
+- **Project site:** [clix.tvtime.dev](https://clix.tvtime.dev)
+- **Source & install guide:** [github repo="jeremehancock/CLIX"]
+
+## Technical Highlights
+
+- **Language:** Bash, in a single script
+- **Menus and search:** fzf
+- **Playback:** mpv, playing the original file with no transcoding
+- **Now Playing:** a small mpv add-on tells Plex what's playing and how far in you are
+- **Quick to browse:** lists are remembered for up to an hour, so they aren't fetched from Plex every time
+- **License:** MIT
+
+## Support the Project
+
+CLIX is free and open source, and it always will be. If it's become your favorite way to put something on, you can throw a few dollars at ongoing development. Or at a bigger monitor, for all those terminal windows.
+
+### [Buy me a coffee →](https://www.buymeacoffee.com/jeremehancock)
+
+[ai-disclosure]
