@@ -1,0 +1,83 @@
+I have a habit of building things for my Plex server. A poster manager here, a library viewer there, a player for the terminal because apparently I needed one of those too. Each project got its own website, and none of them did much to tell you the others existed.
+
+Meanwhile, I owned a perfectly good domain with a perfectly good name for all of this, and if you went to it, you got a page that said "Nothing to see here!" So I fixed that. **tvtime.dev** is now the home for all of my media projects, and it looks like a TV channel guide.
+
+[image src="/bl-content/uploads/pages/4be34cdee2b5dfb23e6ca8c91b2e829c/channel-guide-png.png"]
+
+## Why a Channel Guide?
+
+I needed one page that listed everything. The sensible version of that is a grid of cards with a logo and a button on each one. You've seen that page. You've probably seen it today.
+
+But these are all projects about movies and TV, and the domain is called tvtime. So every project is a channel, there's an old TV set to watch them on, and you flip through until you find something good. Unlike real TV, there are no commercials, and it only takes a few seconds to see everything that's on.
+
+## What's On
+
+**CH 101: Marquee**  
+Your Plex posters, your way. Import the posters from your Plex library, swap in your own art or find something better online, and Marquee sends it back to Plex and locks it. [Read the post](/introducing-marquee).
+
+**CH 102: Glimpse**  
+A window into your media library. Browse what's on your Plex, Jellyfin or Emby server, watch trailers, and roll the dice when nobody can agree on a movie. [Read the post](/a-sharper-glimpse).
+
+**CH 103: Cinemetric**  
+Ask Claude about your Plex server and get plain-English answers: what you have, how much space it takes up, who's watching and what's missing. [Read the post](/cinemetric-ask-claude-about-your-plex-server).
+
+**CH 104: Episodarr**  
+Plex episode numbers that match Sonarr, so the right file gets the right title and summary. [Read the post](/introducing-episodarr).
+
+**CH 105: CLIX**  
+Plex in your terminal. Type a few letters, press Enter, and it plays. [Read the post](/a-friendlier-clix).
+
+That's today's lineup, and there's plenty of room on the dial.
+
+## The Little Details
+
+This is the part where I had too much fun.
+
+**Real Static**  
+Change the channel and the screen fills with snow, a dark band rolls through it, and the new picture wobbles into place. It isn't a video or a GIF. The page draws random dots on the spot, so it's never the same static twice.
+
+[image src="/bl-content/uploads/pages/4be34cdee2b5dfb23e6ca8c91b2e829c/changing-channels-png.png"]
+
+**A Guide That Knows What Time It Is**  
+The time slots across the top follow your clock, and the bar under "On Now" fills up as the half hour goes by. Every program runs all day, so you haven't missed anything.
+
+**Your Keyboard Is the Remote**  
+The up and down arrows change the channel, and Enter opens the project you're on. You can also type a channel number, like 102. Feeling lazy? Just the last digit works too.
+
+**An Actual Remote on Your Phone**  
+A program guide doesn't fit on a phone, so small screens get a remote control under the TV instead. Tap a button and the channel changes. It won't get lost in the couch cushions unless your phone does.
+
+[image src="/bl-content/uploads/pages/4be34cdee2b5dfb23e6ca8c91b2e829c/phone-remote-png.png"]
+
+**Easy on the Eyes**  
+If your device is set to reduce motion, the site skips the static and just changes the channel.
+
+## How It Works
+
+Three steps, none of them complicated. You've been training for this since childhood.
+
+1. **Go to tvtime.dev.** The TV switches itself on and starts on channel 101.
+2. **Flip through the channels.** Point at one in the guide, use your keyboard, or tap the remote on your phone. The TV shows what each project does.
+3. **Tune in.** Visit the project's own site, or go straight to its code on GitHub.
+
+## Take a Look
+
+- **Site:** [tvtime.dev](https://tvtime.dev/)
+- **Source:** [github repo="jeremehancock/tvtime.dev-site"]
+
+The code for the page is open source, so if you'd like a channel guide for your own projects, help yourself. Swap in your own list and logos, and you're on the air.
+
+## Technical Highlights
+
+- **Built with:** plain HTML, CSS and JavaScript in one file, with no framework and nothing to build
+- **The lineup:** every project is an entry in one small data file, so adding a channel means adding an entry and a logo
+- **The static:** a tiny 160x120 canvas of random gray dots, redrawn every frame and stretched over the screen so it looks nice and chunky
+- **License:** MIT
+
+## Support the Project
+
+Everything on tvtime.dev is free and open source. If one of the channels has earned a spot in your lineup, you can throw a few dollars at ongoing development. Think of it as a cable bill, except it's optional and I won't raise the price after twelve months.
+
+### [Buy me a coffee →](https://www.buymeacoffee.com/jeremehancock)
+
+[ai-disclosure]
