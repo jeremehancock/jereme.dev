@@ -12,8 +12,9 @@ Source for [jereme.dev](https://jereme.dev) — my personal dev / homelab site.
 - Custom site theme: `bl-themes/nova/`
 - Custom admin theme: `bl-kernel/admin/themes/nova-admin/`
 - Companion plugin: `bl-plugins/nova-plugin/` — sidebar widgets, OpenGraph / Twitter meta, EasyMDE editor, a static-site generator, and a link checker, all bundled into a single plugin.
+- Shortcodes plugin: `bl-plugins/shorthand/`, a copy of my [Shorthand](https://github.com/jeremehancock/Shorthand) plugin. It turns short tags like `[github repo="owner/name"]` into full text or HTML.
 
-Bludit core (`bl-kernel/`, `bl-languages/`) is upstream and kept on the latest release. Only the three paths above are customized in this repo.
+Bludit core (`bl-kernel/`, `bl-languages/`) is upstream and kept on the latest release. Only the four paths above are customized in this repo.
 
 ## Authoring & hosting
 
