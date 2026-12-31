@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A **Bludit** site (flat-file PHP CMS — no database, content lives in JSON/PHP files under `bl-content/`) powering a personal dev/homelab site. Bludit itself is upstream and kept on the latest release; the customization in this repo is limited to a custom site theme, a custom admin theme, and a single companion plugin. There is no package manager and no test suite. The theme's CSS/JS (`theme.css` / `theme.js`) are edited directly — they're not minified or built. The site is rendered through Bludit at runtime, and the plugin's Static Site Generator can mirror it to `bl-content/static-build/` (see below).
+A **Bludit** site (flat-file PHP CMS — no database, content lives in JSON/PHP files under `bl-content/`) powering a personal dev/homelab site. Bludit itself is upstream and kept on the latest release; the customization in this repo is limited to a custom site theme, a custom admin theme, and two custom plugins (the Nova companion plugin and Shorthand). There is no package manager and no test suite. The theme's CSS/JS (`theme.css` / `theme.js`) are edited directly — they're not minified or built. The site is rendered through Bludit at runtime, and the plugin's Static Site Generator can mirror it to `bl-content/static-build/` (see below).
 
 ### Do not edit core
 
@@ -15,6 +15,7 @@ The customization surface is:
 - `bl-themes/nova/` — custom site theme
 - `bl-kernel/admin/themes/nova-admin/` — custom admin theme
 - `bl-plugins/nova-plugin/` — companion plugin for the Nova theme (see below)
+- `bl-plugins/shorthand/`: custom shortcodes plugin (see below)
 
 Do not pin or reference a specific Bludit version in this file or in code — it is updated regularly.
 
@@ -64,10 +65,11 @@ Plugins integrate by implementing named hook methods that the core calls — non
 - `beforeAll()` — runs before any output (used by `rss`, `sitemap`, `api` to intercept and emit non-HTML responses)
 - `afterPageCreate()` / `afterPageModify()` / `afterPageDelete()` — page lifecycle
 - `pageBegin()` — runs at the start of each page render
+- `beforeSiteLoad()`: runs before the theme renders (used by `shorthand` to replace shortcodes in page content)
 
 ### Companion plugin (custom to this site)
 
-There is one companion plugin: **`bl-plugins/nova-plugin/`** (class `pluginNovaPlugin`). It is the only plugin in this repo and bundles everything the Nova theme depends on. Previously this functionality was split across several `-jereme` plugins; do not re-introduce that split — add new behavior as a method on `pluginNovaPlugin` and wire it through the appropriate hook.
+There is one companion plugin: **`bl-plugins/nova-plugin/`** (class `pluginNovaPlugin`). The other custom plugin is Shorthand (see below); the remaining folders under `bl-plugins/` are plugins that ship with Bludit. The companion plugin bundles everything the Nova theme depends on. Previously this functionality was split across several `-jereme` plugins; do not re-introduce that split — add new behavior as a method on `pluginNovaPlugin` and wire it through the appropriate hook.
 
 What it does:
 
@@ -80,6 +82,15 @@ What it does:
 - **Static Site Generator (SSG)** — runs in `post()`; crawls the site, mirrors output into `bl-content/static-build/`, copies extra top-level dirs (e.g. `homelab/`) verbatim, and records status under `bl-content/workspaces/nova-plugin/` (`build.lock`, `build.log`).
 - **Link Checker** — also runs in `post()`; walks all published / sticky / static pages outside the Archived category, reports broken anchors, and persists `linkcheck.lock` / `linkcheck.log` to the same workspace dir.
 - **Admin UI** — `adminSidebar()` / `adminHead()` / `adminBodyBegin()` / `adminBodyEnd()` render the tabbed settings form and load EasyMDE only on the relevant admin views.
+
+### Shorthand plugin (custom shortcodes)
+
+**`bl-plugins/shorthand/`** (class `pluginShorthand`) replaces shortcodes such as `[github repo="owner/name"]` or `[ai-disclosure]` in page content. It is a separate public project, [jeremehancock/Shorthand](https://github.com/jeremehancock/Shorthand), and the folder here is a copy of that repo's `shorthand/` folder. Make code changes in that repo first, then copy them here so the two stay identical.
+
+- Shortcodes are defined in the plugin's admin settings and stored in `bl-content/databases/plugins/shorthand/db.php`. Changing a template changes every page that uses it, but the live site only updates after the next static build.
+- `beforeSiteLoad()` replaces the shortcodes in the raw content first, then runs Markdown. Tags inside code blocks are replaced too.
+- Templates use `{attr}` for attribute values, which are HTML-escaped, and `{content}` for wrapped text, which is not.
+- Keep it separate from the companion plugin. Shorthand doesn't depend on the Nova theme.
 
 ### Production URL
 
