@@ -27,8 +27,11 @@ Bludit runs in the `bludit` Docker container from the parent [Bludit-Docker](htt
 Production never runs PHP. To publish:
 
 1. Run the Static Site Generator from the Nova plugin's admin tab (writes `bl-content/static-build/`).
-2. Commit and push to `master`.
-3. Deploy by hand in Coolify. Deploys are manual; a push alone changes nothing on the live site.
+2. Commit and push to `dev`. This doesn't change the live site.
+3. Open a pull request from `dev` into `master`. The owner merges it with "Create a merge commit".
+4. The merge publishes it: Coolify deploys `master` by itself.
+
+Work on `dev`, never on `master`. GitHub refuses direct pushes to `master`, and merge commits are the only merge type allowed, so `dev` and `master` don't drift apart.
 
 Coolify serves the repo with its **Static** build strategy (`nginx:alpine`, publish directory `/bl-content/static-build`), and Nginx Proxy Manager on the homelab points jereme.dev and www.jereme.dev at it.
 
